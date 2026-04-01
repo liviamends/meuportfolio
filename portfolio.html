@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alex — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=DM+Mono:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+:root{
+  --white:#ffffff;
+  --black:#0d0d0d;
+  --gray:#8a8a8a;
+  --gray-light:#e8e8e8;
+  --gray-ultra:#f4f4f4;
+  --radius:14px;
+}
+
+body{
+  background:var(--white);
+  color:var(--black);
+  font-family:'Bricolage Grotesque',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CURSOR ── */
+#cur{
+  position:fixed;width:10px;height:10px;
+  background:var(--black);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .22s,height .22s,background .22s;
+}
+#cur-ring{
+  position:fixed;width:34px;height:34px;
+  border:1.5px solid var(--black);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:width .22s,height .22s,opacity .22s;
+  opacity:.35;
+}
+body.hov #cur{width:48px;height:48px;background:var(--black);opacity:.08}
+body.hov #cur-ring{opacity:0}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 56px;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s;
+}
+nav.sc{border-bottom-color:var(--gray-light)}
+
+.nav-name{
+  font-size:14px;font-weight:500;color:var(--black);
+  text-decoration:none;letter-spacing:-.01em;
+}
+
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{
+  font-size:13px;font-weight:400;color:var(--gray);
+  text-decoration:none;padding:7px 14px;border-radius:100px;
+  transition:color .18s,background .18s;
+}
+.nav-links a:hover{color:var(--black)}
+
+.nav-connect{
+  font-size:13px;font-weight:500;
+  background:var(--black);color:var(--white);
+  text-decoration:none;padding:9px 20px;border-radius:100px;
+  display:flex;align-items:center;gap:6px;
+  transition:opacity .18s,transform .18s;
+}
+.nav-connect:hover{opacity:.8;transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{
+  padding:160px 56px 80px;
+  position:relative;
+}
+
+.hero-hello{
+  font-size:14px;font-weight:400;color:var(--gray);
+  letter-spacing:.01em;margin-bottom:28px;
+}
+.hero-hello span{color:var(--black);font-weight:600}
+
+.hero-headline{
+  font-size:clamp(54px,7.2vw,108px);
+  font-weight:800;line-height:.96;
+  letter-spacing:-.04em;
+  color:var(--black);
+  margin-bottom:0;
+}
+.hero-headline .dim{color:var(--gray);font-weight:300}
+.hero-headline .break{display:block}
+
+.hero-companies{
+  margin-top:36px;
+  font-size:14px;color:var(--gray);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.hero-companies strong{color:var(--black);font-weight:600}
+.dot{color:var(--gray-light);font-size:20px;line-height:1}
+
+.hero-cta{margin-top:44px}
+.btn-main{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:15px;font-weight:500;
+  color:var(--black);
+  border:1.5px solid var(--black);
+  padding:15px 28px;border-radius:100px;
+  text-decoration:none;
+  transition:background .2s,color .2s,transform .2s;
+}
+.btn-main:hover{background:var(--black);color:var(--white);transform:translateY(-2px)}
+.btn-main .arr{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--black);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;
+  transition:background .2s,color .2s;
+}
+.btn-main:hover .arr{background:var(--white);color:var(--black)}
+
+/* ── PROJECTS ── */
+.proj-section-label{
+  padding:48px 56px 20px;
+}
+.sec-label{
+  font-family:'DM Mono',monospace;
+  font-size:11px;color:var(--gray);
+  letter-spacing:.12em;text-transform:uppercase;
+}
+
+.projects{
+  padding:0 56px 120px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.proj-card{
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:var(--gray-ultra);
+  transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s;
+  cursor:none;
+}
+.proj-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 32px 80px rgba(0,0,0,.10);
+}
+
+.proj-visual{
+  width:100%;aspect-ratio:16/11;
+  display:flex;align-items:flex-end;justify-content:center;
+  position:relative;overflow:hidden;
+}
+
+/* Phone mockup */
+.phone{
+  width:168px;margin-bottom:0;
+  background:var(--black);
+  border-radius:28px 28px 0 0;
+  padding:10px 10px 0;
+  box-shadow:0 -12px 48px rgba(0,0,0,.18);
+  transform:translateY(0);
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.proj-card:hover .phone{transform:translateY(-10px)}
+.phone-screen{
+  background:var(--white);
+  border-radius:20px 20px 0 0;
+  aspect-ratio:9/17;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  gap:7px;padding:14px 10px 20px;
+}
+.ph-bar{height:5px;border-radius:3px;background:var(--gray-light)}
+.ph-block{height:32px;border-radius:7px;background:var(--gray-ultra)}
+.ph-row{display:flex;gap:6px}
+.ph-icon{width:32px;height:32px;border-radius:9px;background:var(--black);flex-shrink:0}
+.ph-lines{flex:1;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.ph-lines span{display:block;height:5px;border-radius:3px;background:var(--gray-light)}
+
+/* Tablet */
+.tablet{
+  width:240px;
+  background:var(--black);
+  border-radius:16px 16px 0 0;
+  padding:8px 8px 0;
+  box-shadow:0 -8px 40px rgba(0,0,0,.14);
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.proj-card:hover .tablet{transform:translateY(-10px)}
+.tab-screen{
+  background:var(--white);border-radius:10px 10px 0 0;
+  aspect-ratio:4/2.6;padding:12px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.tab-row{display:flex;align-items:center;gap:7px}
+.tab-dot{width:7px;height:7px;border-radius:50%;background:var(--gray-light);flex-shrink:0}
+.tab-line{flex:1;height:5px;border-radius:3px;background:var(--gray-ultra)}
+.tab-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1}
+.tab-cell{border-radius:6px;background:var(--gray-ultra)}
+
+/* Desktop */
+.desktop{
+  width:88%;
+  background:var(--black);
+  border-radius:10px 10px 0 0;
+  padding:6px 6px 0;
+  box-shadow:0 -8px 40px rgba(0,0,0,.14);
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.proj-card:hover .desktop{transform:translateY(-10px)}
+.desk-bar{display:flex;align-items:center;gap:5px;padding:5px 8px}
+.desk-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2)}
+.desk-screen{
+  background:var(--white);border-radius:5px 5px 0 0;
+  aspect-ratio:16/8;padding:12px;
+  display:flex;gap:10px;
+}
+.desk-side{width:44px;display:flex;flex-direction:column;gap:5px}
+.desk-side span{display:block;height:5px;border-radius:3px;background:var(--gray-ultra)}
+.desk-main{flex:1;display:flex;flex-direction:column;gap:7px}
+.desk-hd{height:11px;border-radius:3px;background:var(--gray-light);width:55%}
+.desk-cards{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:1}
+.desk-card{border-radius:5px;background:var(--gray-ultra)}
+
+.proj-info{padding:22px 26px 26px}
+.proj-title{
+  font-size:21px;font-weight:700;
+  letter-spacing:-.025em;margin-bottom:9px;
+}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{
+  font-size:11px;font-weight:400;color:var(--gray);
+  padding:4px 10px;
+  border:1px solid var(--gray-light);
+  border-radius:100px;letter-spacing:.02em;
+}
+
+/* ── SECTION COMMON ── */
+.section{padding:100px 56px}
+.sec-title{
+  font-size:clamp(38px,5vw,68px);
+  font-weight:800;line-height:.98;
+  letter-spacing:-.04em;
+  margin-bottom:56px;
+}
+.sec-title .dim{color:var(--gray);font-weight:300}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+
+.about-big{
+  font-size:clamp(19px,2.2vw,28px);
+  font-weight:300;line-height:1.55;
+  letter-spacing:-.02em;margin-bottom:28px;
+}
+.about-big strong{font-weight:700}
+.about-body{font-size:15px;line-height:1.85;color:var(--gray);margin-bottom:18px}
+
+.about-stats{
+  display:flex;gap:44px;
+  margin-top:48px;padding-top:36px;
+  border-top:1px solid var(--gray-light);
+}
+.astat-n{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.astat-l{font-size:12px;color:var(--gray);margin-top:5px}
+
+/* Cat card */
+.cat-card{
+  border:1px solid var(--gray-light);
+  border-radius:var(--radius);
+  padding:44px 36px;
+  display:flex;flex-direction:column;align-items:center;
+  position:sticky;top:110px;
+}
+.cat-float{animation:floatCat 5s ease-in-out infinite;margin-bottom:24px}
+@keyframes floatCat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.cat-label{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);
+  margin-bottom:10px;
+}
+.cat-name{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:9px;text-align:center}
+.cat-desc{font-size:13px;color:var(--gray);line-height:1.7;text-align:center;margin-bottom:24px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tool{font-size:11px;font-weight:500;background:var(--gray-ultra);padding:5px 12px;border-radius:100px}
+
+/* ── WRITING ── */
+.w-item{
+  display:grid;grid-template-columns:108px 1fr 22px;
+  align-items:center;gap:24px;
+  padding:24px 0;
+  border-bottom:1px solid var(--gray-light);
+  cursor:none;
+  transition:padding-left .25s cubic-bezier(.16,1,.3,1);
+}
+.w-item:first-child{border-top:1px solid var(--gray-light)}
+.w-item:hover{padding-left:10px}
+.w-date{font-family:'DM Mono',monospace;font-size:11px;color:var(--gray);letter-spacing:.04em}
+.w-title{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.w-desc{font-size:13px;color:var(--gray);margin-top:4px;line-height:1.5}
+.w-arr{font-size:16px;color:var(--gray-light);transition:color .2s,transform .2s}
+.w-item:hover .w-arr{color:var(--black);transform:translateX(3px)}
+
+/* ── CONTACT ── */
+.contact{
+  padding:120px 56px 100px;
+  border-top:1px solid var(--gray-light);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:60px;
+  flex-wrap:wrap;
+}
+.contact-head{
+  font-size:clamp(42px,6vw,88px);
+  font-weight:800;letter-spacing:-.04em;line-height:.96;
+  margin-bottom:48px;
+}
+.contact-head .dim{color:var(--gray);font-weight:300}
+.c-link{
+  font-size:15px;font-weight:500;color:var(--black);
+  text-decoration:none;
+  padding:18px 0;
+  border-bottom:1px solid var(--gray-light);
+  display:flex;align-items:center;justify-content:space-between;gap:40px;
+  transition:padding-left .2s cubic-bezier(.16,1,.3,1);
+  min-width:360px;
+}
+.c-link:hover{padding-left:8px}
+.c-link-sub{color:var(--gray);font-size:13px;font-weight:400}
+.contact-cat{opacity:.06;pointer-events:none;display:flex;align-items:flex-end}
+
+/* ── FOOTER ── */
+footer{
+  padding:20px 56px;
+  border-top:1px solid var(--gray-light);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--gray);
+}
+footer a{color:var(--gray);text-decoration:none;transition:color .15s}
+footer a:hover{color:var(--black)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+.reveal.vis{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:860px){
+  nav,.hero,.section,.contact,.proj-section-label,.projects{padding-left:24px;padding-right:24px}
+  .projects{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .cat-card{position:static}
+  .contact{flex-direction:column}
+  .c-link{min-width:0;width:100%}
+  .contact-cat{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-name">Alex Moreau</a>
+  <div class="nav-links">
+    <a href="#work">Projects</a>
+    <a href="#about">About</a>
+    <a href="#writing">Writing</a>
+  </div>
+  <a href="#contact" class="nav-connect">Connect ↗</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero reveal">
+  <p class="hero-hello">Hello! I'm <span>Alex Moreau.</span></p>
+  <h1 class="hero-headline">
+    <span class="dim">10+ years</span>
+    <span class="break">designing <span class="dim">0→1</span> and</span>
+    <span class="break">scale&#8209;stage <span class="dim">products across</span></span>
+    <span class="break">FinTech, SaaS,</span>
+    <span class="break">Gaming, <span class="dim">Telecom,</span></span>
+    <span class="break">and AI.</span>
+  </h1>
+  <p class="hero-companies">
+    Previously designed consumer and business products at
+    <strong>Paytm</strong><span class="dot"> · </span>
+    <strong>Times Internet</strong><span class="dot"> · </span>
+    <strong>Airtel</strong><span class="dot"> · </span>
+    <strong>RAIN</strong>
+  </p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-main">Schedule a call <span class="arr">↗</span></a>
+  </div>
+</header>
+
+<!-- PROJECTS -->
+<div class="proj-section-label reveal"><p class="sec-label">Selected Work</p></div>
+<div class="projects" id="work">
+
+  <!-- Card 1 — phone -->
+  <div class="proj-card reveal">
+    <div class="proj-visual" style="background:#efefef">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="ph-bar" style="width:40%;margin:0 auto 6px"></div>
+          <div class="ph-block" style="height:48px;border-radius:10px"></div>
+          <div style="display:flex;gap:6px">
+            <div class="ph-block" style="flex:1;height:52px"></div>
+            <div class="ph-block" style="flex:1;height:52px"></div>
+            <div class="ph-block" style="flex:1;height:52px"></div>
+          </div>
+          <div class="ph-row" style="align-items:center">
+            <div class="ph-icon"></div>
+            <div class="ph-lines"><span></span><span style="width:65%"></span></div>
+          </div>
+          <div class="ph-row" style="align-items:center">
+            <div class="ph-icon" style="background:var(--gray-light)"></div>
+            <div class="ph-lines"><span></span><span style="width:50%"></span></div>
+          </div>
+          <div class="ph-row" style="align-items:center">
+            <div class="ph-icon" style="background:var(--gray-ultra);border:1px solid var(--gray-light)"></div>
+            <div class="ph-lines"><span></span><span style="width:72%"></span></div>
+          </div>
+          <div style="margin-top:auto;height:30px;border-radius:8px;background:var(--black)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-info">
+      <div class="proj-title">Airtel Thanks App</div>
+      <div class="proj-tags">
+        <span class="tag">App & Web</span><span class="tag">Telecom</span><span class="tag">B2C</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2 — phone -->
+  <div class="proj-card reveal d1">
+    <div class="proj-visual" style="background:#e4e4e4">
+      <div class="phone" style="border-radius:28px 28px 0 0">
+        <div class="phone-screen">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div><div class="ph-bar" style="width:55px;margin-bottom:5px"></div><div class="ph-bar" style="width:38px;background:#ccc"></div></div>
+            <div style="width:26px;height:26px;border-radius:7px;background:var(--black)"></div>
+          </div>
+          <div style="height:80px;border-radius:10px;background:var(--black);padding:10px;margin-bottom:6px">
+            <div style="height:5px;border-radius:3px;background:rgba(255,255,255,.25);width:50%;margin-bottom:6px"></div>
+            <div style="height:5px;border-radius:3px;background:rgba(255,255,255,.14);width:68%"></div>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:6px">
+            <div class="ph-block" style="flex:1;height:40px"></div>
+            <div class="ph-block" style="flex:1;height:40px"></div>
+          </div>
+          <div class="ph-bar" style="width:42%;margin-bottom:6px"></div>
+          <div class="ph-row" style="align-items:center">
+            <div class="ph-icon" style="width:26px;height:26px;border-radius:7px"></div>
+            <div class="ph-lines"><span></span><span style="width:55%"></span></div>
+          </div>
+          <div class="ph-row" style="align-items:center;margin-top:5px">
+            <div class="ph-icon" style="width:26px;height:26px;border-radius:7px;background:var(--gray-light)"></div>
+            <div class="ph-lines"><span></span><span style="width:65%"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-info">
+      <div class="proj-title">Paytm for Business</div>
+      <div class="proj-tags">
+        <span class="tag">App</span><span class="tag">B2B</span><span class="tag">FinTech</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3 — tablet -->
+  <div class="proj-card reveal">
+    <div class="proj-visual" style="background:#f2f2f2;align-items:flex-end;justify-content:center;padding:28px 32px 0">
+      <div class="tablet">
+        <div class="tab-screen">
+          <div class="tab-row"><div class="tab-dot"></div><div class="tab-line"></div><div class="tab-line" style="max-width:36px"></div></div>
+          <div class="tab-grid" style="flex:1">
+            <div class="tab-cell"></div>
+            <div class="tab-cell"></div>
+            <div class="tab-cell" style="background:#d8d8d8"></div>
+            <div class="tab-cell"></div>
+          </div>
+          <div class="tab-row" style="margin-top:6px">
+            <div class="tab-line" style="max-width:72px"></div>
+            <div style="flex:1"></div>
+            <div style="width:48px;height:16px;border-radius:4px;background:var(--black)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-info">
+      <div class="proj-title">NuAge — AI Project Manager</div>
+      <div class="proj-tags">
+        <span class="tag">Web App</span><span class="tag">SaaS</span><span class="tag">AI</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4 — desktop -->
+  <div class="proj-card reveal d1">
+    <div class="proj-visual" style="background:#e9e9e9;align-items:flex-end;justify-content:center">
+      <div class="desktop">
+        <div class="desk-bar">
+          <div class="desk-dot"></div><div class="desk-dot"></div><div class="desk-dot"></div>
+        </div>
+        <div class="desk-screen">
+          <div class="desk-side">
+            <span style="height:7px;background:var(--gray-light)"></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="desk-main">
+            <div class="desk-hd"></div>
+            <div class="desk-cards">
+              <div class="desk-card" style="background:#d0d0d0"></div>
+              <div class="desk-card"></div>
+              <div class="desk-card"></div>
+              <div class="desk-card" style="background:var(--black)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-info">
+      <div class="proj-title">WidgetKit Dashboard</div>
+      <div class="proj-tags">
+        <span class="tag">macOS</span><span class="tag">Gaming</span><span class="tag">B2C</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="border-top:1px solid var(--gray-light)">
+  <p class="sec-label reveal" style="margin-bottom:20px">About</p>
+  <div class="about-grid">
+    <div class="reveal">
+      <p class="about-big">I design digital products that feel <strong>effortless</strong> — and make complex things feel <strong>obvious.</strong></p>
+      <p class="about-body">With 10+ years across FinTech, SaaS, Gaming, Telecom, and AI, I've shipped products used by tens of millions. I specialise in 0→1 design, design systems, and helping teams go from chaotic ideas to polished, shippable products.</p>
+      <p class="about-body">When I'm not in Figma, I'm making coffee for my two cats, reading about typography, or trying to finish a book I started six months ago.</p>
+      <a href="#contact" class="btn-main" style="margin-top:28px;display:inline-flex">Let's talk <span class="arr">→</span></a>
+      <div class="about-stats">
+        <div><div class="astat-n">10+</div><div class="astat-l">Years of experience</div></div>
+        <div><div class="astat-n">45+</div><div class="astat-l">Clients across industries</div></div>
+        <div><div class="astat-n">2</div><div class="astat-l">Kitties adopted</div></div>
+      </div>
+    </div>
+
+    <div class="reveal d2">
+      <div class="cat-card">
+        <div class="cat-float">
+          <svg width="156" height="156" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 178 C52 112 88 68 146 68 C204 68 245 112 245 178 C245 228 213 258 146 258 C79 258 52 228 52 178Z" fill="#0d0d0d"/>
+            <polygon points="84,78 60,24 104,66" fill="#0d0d0d"/>
+            <polygon points="208,78 232,24 192,66" fill="#0d0d0d"/>
+            <ellipse cx="114" cy="152" rx="15" ry="18" fill="white"/>
+            <ellipse cx="180" cy="152" rx="15" ry="18" fill="white"/>
+            <ellipse cx="114" cy="155" rx="7" ry="11" fill="#0d0d0d"/>
+            <ellipse cx="180" cy="155" rx="7" ry="11" fill="#0d0d0d"/>
+            <circle cx="111" cy="149" r="2.5" fill="white"/>
+            <circle cx="177" cy="149" r="2.5" fill="white"/>
+            <polygon points="147,172 140,181 154,181" fill="white"/>
+            <path d="M75 244 Q36 264 50 292 Q65 314 96 286" stroke="#0d0d0d" stroke-width="24" fill="none" stroke-linecap="round"/>
+            <rect x="116" y="212" width="104" height="56" rx="14" fill="white"/>
+            <path d="M220 226 Q250 226 250 247 Q250 268 220 268" stroke="white" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <path d="M150 198 C154 188 148 178 152 168" stroke="#0d0d0d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <path d="M170 194 C174 184 168 174 172 164" stroke="#0d0d0d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <path d="M190 198 C194 188 188 178 192 168" stroke="#0d0d0d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="cat-label">My mascot</p>
+        <p class="cat-name">Midnight & Espresso</p>
+        <p class="cat-desc">My two adopted cats who reviewed and approved this portfolio — after stepping on the keyboard a few dozen times.</p>
+        <div class="tools">
+          <span class="tool">Figma</span><span class="tool">Framer</span><span class="tool">Webflow</span>
+          <span class="tool">Principle</span><span class="tool">Lottie</span><span class="tool">ProtoPie</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section class="section" id="writing" style="border-top:1px solid var(--gray-light);padding-top:80px">
+  <p class="sec-label reveal" style="margin-bottom:16px">Writing</p>
+  <h2 class="sec-title reveal"><span class="dim">Thoughts &amp;</span><br/>observations.</h2>
+  <div class="reveal">
+    <div class="w-item">
+      <span class="w-date">Nov 18, 2025</span>
+      <div><div class="w-title">You shouldn't become a designer.</div><div class="w-desc">A few reasons why being a "designer" in any sense is a terrible idea in 2025.</div></div>
+      <span class="w-arr">→</span>
+    </div>
+    <div class="w-item">
+      <span class="w-date">Oct 18, 2024</span>
+      <div><div class="w-title">We need to seek differing opinions.</div><div class="w-desc">The more divided we become, the more we need space to understand one another.</div></div>
+      <span class="w-arr">→</span>
+    </div>
+    <div class="w-item">
+      <span class="w-date">Mar 5, 2024</span>
+      <div><div class="w-title">On designing for scale vs. designing for love.</div><div class="w-desc">What changes when your users grow from 1,000 to 10 million.</div></div>
+      <span class="w-arr">→</span>
+    </div>
+    <div class="w-item">
+      <span class="w-date">Dec 19, 2023</span>
+      <div><div class="w-title">How I accomplished nothing I wanted to by 30.</div><div class="w-desc">Being an adult looks a lot different from what I imagined it to be.</div></div>
+      <span class="w-arr">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <p class="sec-label" style="margin-bottom:20px">Get in touch</p>
+    <h2 class="contact-head">Let's build<br/><span class="dim">something</span><br/>worth<br/><span class="dim">remembering.</span></h2>
+    <div>
+      <a href="mailto:alex@studio.com" class="c-link">alex@studio.com <span class="c-link-sub">Email ↗</span></a>
+      <a href="#" class="c-link">LinkedIn <span class="c-link-sub">Connect ↗</span></a>
+      <a href="#" class="c-link">Twitter / X <span class="c-link-sub">Follow ↗</span></a>
+      <a href="#" class="c-link">Read.cv <span class="c-link-sub">View ↗</span></a>
+    </div>
+  </div>
+  <div class="contact-cat">
+    <svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M52 178 C52 112 88 68 146 68 C204 68 245 112 245 178 C245 228 213 258 146 258 C79 258 52 228 52 178Z" fill="#0d0d0d"/>
+      <polygon points="84,78 60,24 104,66" fill="#0d0d0d"/>
+      <polygon points="208,78 232,24 192,66" fill="#0d0d0d"/>
+      <ellipse cx="114" cy="152" rx="15" ry="18" fill="white"/>
+      <ellipse cx="180" cy="152" rx="15" ry="18" fill="white"/>
+      <path d="M75 244 Q36 264 50 292 Q65 314 96 286" stroke="#0d0d0d" stroke-width="24" fill="none" stroke-linecap="round"/>
+      <rect x="116" y="212" width="104" height="56" rx="14" fill="white"/>
+      <path d="M220 226 Q250 226 250 247 Q250 268 220 268" stroke="white" stroke-width="11" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Alex Moreau. All rights reserved.</span>
+  <span style="display:flex;gap:24px"><a href="#">Dribbble</a><a href="#">Behance</a><a href="#">GitHub</a></span>
+  <span>Made with ☕ &amp; 🐱</span>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function tick(){
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  rx+=(mx-rx)*.13;ry+=(my-ry)*.13;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('sc',scrollY>40);
+});
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
